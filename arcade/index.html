@@ -202,6 +202,39 @@ body { background: #0a1a4a; }
 
 
 <meta name="claude:search" content="Start Game, o Arcade do Gael: uma tela inicial com 23 jogos originais em HTML5 para criança, como corrida, futebol, luta, nave, skate, pescaria e corre-e-atira. Toque em um cartucho para abrir o jogo em tela cheia, com o aparelho deitado. Visual de fliperama azul com cartões coloridos.">
+<style>
+  #abertura { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(8px, 3vh, 22px); text-align: center; overflow: hidden; cursor: pointer;
+    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(255,210,30,.22), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg, #1a55c8, #0f2f8f 60%, #0a1f66);
+    transition: opacity .35s, transform .35s; }
+  #abertura.sai { opacity: 0; transform: scale(1.15); pointer-events: none; }
+  #abertura .abDono { color: #ff8ad8; font-weight: 900; letter-spacing: 6px; font-size: clamp(13px, min(3vw, 5vh), 26px); text-shadow: 0 2px 0 #06123f; }
+  #abertura .abLogo { font-weight: 900; font-style: italic; line-height: .95; letter-spacing: 2px; color: #fff;
+    font-size: clamp(40px, min(11.5vw, 28vh), 170px); text-shadow: 0 6px 0 #06123f, 0 0 30px rgba(120,190,255,.8); animation: abBalanca 2.4s ease-in-out infinite; }
+  #abertura .abLogo span { color: #ffd21e; text-shadow: 0 6px 0 #6a4a00, 0 0 34px rgba(255,210,30,.9); }
+  #abertura .abFila { display: flex; gap: clamp(8px, 2.4vw, 26px); font-size: clamp(22px, min(5vw, 9vh), 50px); }
+  #abertura .abFila i { font-style: normal; animation: abPula 1.2s ease-in-out infinite; }
+  #abBtn { font: inherit; font-weight: 900; letter-spacing: 6px; color: #06123f; cursor: pointer;
+    font-size: clamp(24px, min(6vw, 11vh), 58px); padding: .35em 1.3em; border-radius: 18px; border: 4px solid #fff;
+    background: linear-gradient(180deg, #ffe66a, #ffb800); box-shadow: 0 8px 0 #8a5a00, 0 0 34px rgba(255,210,30,.7); animation: abPulsa 1s ease-in-out infinite; }
+  #abBtn:active { transform: translateY(6px); box-shadow: 0 2px 0 #8a5a00; }
+  #abertura .abQtd { color: #cfe4ff; font-weight: 800; letter-spacing: 2px; font-size: clamp(11px, min(2.4vw, 4vh), 18px); }
+  @keyframes abPulsa { 50% { transform: scale(1.07); filter: brightness(1.12); } }
+  @keyframes abBalanca { 50% { transform: rotate(-2deg) scale(1.03); } }
+  @keyframes abPula { 50% { transform: translateY(-22%); } }
+  @media (prefers-reduced-motion: reduce) { #abertura *, #abBtn { animation: none !important; } }
+</style>
+<div id="abertura" onclick="this.classList.add('sai'); setTimeout(() => this.remove(), 400)">
+  <div class="abDono">★ ARCADE DO GAEL ★</div>
+  <div class="abLogo">START <span>GAME</span></div>
+  <div class="abFila"><i>🕷️</i><i style="animation-delay:.1s">🏎️</i><i style="animation-delay:.2s">🚀</i><i style="animation-delay:.3s">⚽</i><i style="animation-delay:.4s">🥊</i><i style="animation-delay:.5s">🛹</i><i style="animation-delay:.6s">🎖️</i><i style="animation-delay:.7s">🚒</i></div>
+  <button id="abBtn">▶ START</button>
+  <div class="abQtd">23 JOGOS · TOQUE PRA COMEÇAR</div>
+</div>
 <div class="menu">
   <div class="pressione">▶ PRESSIONE START</div>
   <h1>START <span>GAME</span></h1>
